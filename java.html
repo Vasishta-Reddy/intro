@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interactive JavaScript Features Demo</title>
+    <style>
+      :root{
+        --bg:#f5f7fb; --card:#ffffff; --text:#0b1220; --muted:#55606b;
+        --accent:#2563eb; --accent-2:#7c3aed; --radius:14px; --glass: rgba(255,255,255,0.6);
+      }
+      .dark{ --bg:#0b1220; --card:#0f1724; --text:#e6eef8; --muted:#9aa8bd; --glass: rgba(8,10,18,0.6); }
+
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial; background:var(--bg); color:var(--text); line-height:1.5}
+
+      header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--glass),transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,0.06)}
+      .wrap{width:min(1100px,calc(100% - 2rem));margin:0 auto;padding:0.8rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+
+      .brand{display:flex;align-items:center;gap:0.6rem;font-weight:800;color:var(--accent-2)}
+      .brand .mark{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:900}
+
+      nav{display:flex;gap:0.6rem;align-items:center}
+      nav a{padding:0.45rem 0.6rem;color:var(--muted);text-decoration:none;border-radius:8px}
+      nav a:hover{color:var(--accent)}
+
+      /* mobile nav */
+      .hamburger{display:none;width:44px;height:36px;border-radius:10px;background:transparent;border:1px solid rgba(0,0,0,0.06);align-items:center;justify-content:center;cursor:pointer}
+      .hamburger .line{width:18px;height:2px;background:var(--text);border-radius:2px}
+
+      .controls{display:flex;gap:0.5rem;align-items:center}
+      .btn{padding:0.55rem 0.8rem;border-radius:999px;border:0;cursor:pointer;font-weight:700}
+      .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+
+      main{width:min(1100px,calc(100% - 2rem));margin:2rem auto}
+      section{padding:3rem 0}
+      h1{margin:0 0 0.5rem;font-size:clamp(1.8rem,4vw,2.8rem)}
+      p.lead{color:var(--muted);max-width:60ch}
+
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+      .card{background:var(--card);border-radius:var(--radius);padding:1rem;border:1px solid rgba(8,10,18,0.04);box-shadow:0 8px 24px rgba(11,18,32,0.04)}
+
+      /* contact */
+      form .row{display:flex;gap:0.75rem}
+      input,textarea{width:100%;padding:0.8rem;border-radius:10px;border:1px solid rgba(11,18,32,0.06);background:transparent;color:var(--text)}
+      .small{font-size:0.9rem;color:var(--muted)}
+
+      /* reveal animation */
+      [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity 420ms ease, transform 420ms cubic-bezier(.2,.9,.2,1)}
+      [data-reveal].reveal{opacity:1;transform:none}
+
+      /* responsive */
+      @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.hamburger{display:flex}}
+      @media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:0.6rem}}
+
+      /* accessibility focus */
+      a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(37,99,235,0.18);outline-offset:2px}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#home"><span class="mark">JS</span><span>JS Features</span></a>
+
+        <nav aria-label="Primary navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="controls">
+          <button id="themeToggle" class="btn btn-ghost" aria-pressed="false" title="Toggle dark mode">🌙</button>
+          <button id="hamburger" class="hamburger" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+            <span class="line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- mobile nav panel -->
+      <div id="mobileNav" style="display:none;padding:0.5rem;background:var(--card);border-bottom:1px solid rgba(0,0,0,0.04)"></div>
+    </header>
+
+    <main>
+      <section id="home">
+        <div data-reveal>
+          <h1>Learn JavaScript basics and interactive UI patterns</h1>
+          <p class="lead">This demo includes a mobile navigation toggle, dark/light theme persisted in localStorage, scroll reveal animations, smooth scrolling, and client-side contact validation.</p>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="grid">
+          <div class="card" data-reveal>
+            <h3>Mobile Navigation</h3>
+            <p class="small">Click the hamburger on small screens to open a simple accessible menu. Links close the panel when selected.</p>
+          </div>
+          <div class="card" data-reveal>
+            <h3>Dark / Light Mode</h3>
+            <p class="small">Theme toggles persist between visits using <code>localStorage</code>.</p>
+          </div>
+          <div class="card" data-reveal>
+            <h3>Scroll Animations</h3>
+            <p class="small">Sections animate into view using the Intersection Observer API.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="grid">
+          <div class="card" data-reveal>
+            <h3>Project A</h3>
+            <p class="small">A responsive card with reveal.</p>
+          </div>
+          <div class="card" data-reveal>
+            <h3>Project B</h3>
+            <p class="small">Another example item.</p>
+          </div>
+          <div class="card" data-reveal>
+            <h3>Project C</h3>
+            <p class="small">Yet another showcase item.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="card" data-reveal>
+          <h2>Contact</h2>
+          <p class="small">Try submitting the form to see validation in action.</p>
+
+          <form id="contactForm" novalidate>
+            <div style="margin-top:1rem">
+              <label class="small">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+
+            <div style="margin-top:1rem">
+              <label class="small">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+
+            <div style="margin-top:1rem">
+              <label class="small">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me about the project..." required></textarea>
+            </div>
+
+            <div style="margin-top:1rem;display:flex;gap:0.75rem;align-items:center">
+              <button type="submit" class="btn btn-ghost">Send</button>
+              <div id="formMsg" role="status" aria-live="polite" class="small"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer style="text-align:center;padding:2rem 0;color:var(--muted)">Made with JavaScript — demo</footer>
+
+    <script>
+      // Feature: theme toggle persisted in localStorage
+      (function(){
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const stored = localStorage.getItem('theme');
+        if(stored === 'dark'){ root.classList.add('dark'); themeToggle.setAttribute('aria-pressed','true'); themeToggle.textContent = '☀️' }
+
+        function setDark(dark){
+          if(dark){ root.classList.add('dark'); localStorage.setItem('theme','dark'); themeToggle.setAttribute('aria-pressed','true'); themeToggle.textContent = '☀️' }
+          else{ root.classList.remove('dark'); localStorage.setItem('theme','light'); themeToggle.setAttribute('aria-pressed','false'); themeToggle.textContent = '🌙' }
+        }
+
+        themeToggle.addEventListener('click',()=> setDark(!root.classList.contains('dark')));
+      })();
+
+      // Feature: mobile navigation
+      (function(){
+        const hamburger = document.getElementById('hamburger');
+        const panel = document.getElementById('mobileNav');
+        const navLinks = ['Home','About','Projects','Contact'];
+
+        function buildPanel(){
+          panel.innerHTML = navLinks.map(n=>`<a href="#${n.toLowerCase()}" style="display:block;padding:0.75rem;border-radius:8px;color:var(--muted)">${n}</a>`).join('');
+          Array.from(panel.querySelectorAll('a')).forEach(a=> a.addEventListener('click', ()=> closePanel()));
+        }
+
+        function openPanel(){ panel.style.display='block'; hamburger.setAttribute('aria-expanded','true'); }
+        function closePanel(){ panel.style.display='none'; hamburger.setAttribute('aria-expanded','false'); }
+
+        hamburger.addEventListener('click', ()=>{
+          const open = hamburger.getAttribute('aria-expanded') === 'true';
+          if(open) closePanel(); else { buildPanel(); openPanel(); }
+        });
+
+        // close on escape
+        document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closePanel(); });
+      })();
+
+      // Feature: scroll reveal using IntersectionObserver
+      (function(){
+        const observer = new IntersectionObserver((entries)=>{
+          entries.forEach(entry=>{
+            if(entry.isIntersecting) { entry.target.classList.add('reveal'); observer.unobserve(entry.target); }
+          });
+        },{threshold:0.12});
+
+        document.querySelectorAll('[data-reveal]').forEach(el=> observer.observe(el));
+      })();
+
+      // Feature: contact form validation
+      (function(){
+        const form = document.getElementById('contactForm');
+        const msg = document.getElementById('formMsg');
+
+        function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) }
+
+        form.addEventListener('submit', (ev)=>{
+          ev.preventDefault(); msg.textContent='';
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const message = form.message.value.trim();
+          if(name.length < 2){ msg.textContent = 'Please enter your name.'; form.name.focus(); return }
+          if(!validEmail(email)){ msg.textContent = 'Please enter a valid email address.'; form.email.focus(); return }
+          if(message.length < 10){ msg.textContent = 'Message should be at least 10 characters.'; form.message.focus(); return }
+
+          // Simulate sending
+          msg.textContent = 'Sending...';
+          setTimeout(()=>{ form.reset(); msg.textContent = 'Message sent — thanks!'; }, 800);
+        });
+      })();
+    </script>
+  </body>
+</html>
