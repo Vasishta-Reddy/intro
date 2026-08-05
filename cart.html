@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | E-Book</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #102a43;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: white;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: white;
+      padding: 4px;
+    }
+
+    .content {
+      width: min(1080px, 92%);
+      margin: 24px auto;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 2rem;
+    }
+
+    .cart-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .cart-items {
+      display: grid;
+      gap: 18px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 80px 1fr 120px;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .item img {
+      width: 80px;
+      height: 96px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .item-info h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .item-info p {
+      margin: 0;
+      color: #627d98;
+      font-size: 0.95rem;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+      gap: 10px;
+    }
+
+    .quantity label {
+      font-size: 0.95rem;
+      color: #334155;
+      margin: 0;
+    }
+
+    .quantity input {
+      width: 70px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    .item-price {
+      text-align: right;
+    }
+
+    .item-price strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .summary p {
+      margin: 0;
+      color: #334155;
+      font-weight: bold;
+    }
+
+    .checkout-btn {
+      background: #5b4bff;
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #475569;
+    }
+
+    .empty-state a {
+      color: #5b4bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 720px) {
+      .item {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .item-price {
+        text-align: center;
+      }
+
+      .summary {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=200&q=80" alt="E-Book logo">
+    <h1>E-Book Cart</h1>
+  </div>
+
+  <div class="content">
+    <div class="cart-card">
+      <div class="cart-header">
+        <div>
+          <h1>Your Cart</h1>
+          <p>Review your selected e-books before checkout.</p>
+        </div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+      </div>
+
+      <div class="cart-items">
+        <div class="item">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=210&q=80" alt="Book cover">
+          <div class="item-info">
+            <h3>JavaScript Basics</h3>
+            <p>Author: Olivia Hart</p>
+            <div class="quantity">
+              <label for="qty-js">Qty</label>
+              <input type="number" id="qty-js" name="qty-js" value="1" min="1">
+            </div>
+          </div>
+          <div class="item-price">
+            <strong>₹899</strong>
+          </div>
+        </div>
+
+        <div class="item">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=210&q=80" alt="Book cover">
+          <div class="item-info">
+            <h3>Web Design Guide</h3>
+            <p>Author: Emma Gray</p>
+            <div class="quantity">
+              <label for="qty-web">Qty</label>
+              <input type="number" id="qty-web" name="qty-web" value="1" min="1">
+            </div>
+          </div>
+          <div class="item-price">
+            <strong>₹1,099</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary">
+        <p>Total: ₹1,998</p>
+        <button class="checkout-btn">Checkout</button>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="cart.js"></script>
+</html>

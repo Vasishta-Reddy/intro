@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Books | E-Book</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #102a43;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      gap: 12px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .content {
+      width: min(1160px, 94%);
+      margin: 24px auto;
+    }
+
+    .page-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-title h2 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .book-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .book-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-title {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #102a43;
+    }
+
+    .book-meta {
+      margin: 0 0 14px;
+      color: #627d98;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      background: #eef4ff;
+      color: #334155;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .book-description {
+      flex: 1;
+      margin-bottom: 16px;
+      color: #334155;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+
+    .add-button {
+      border: none;
+      background: #5b4bff;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .add-button:hover {
+      background: #3f2fe0;
+    }
+
+    .explore-note {
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .page-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>E-Book</h1>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="page-title">
+      <div>
+        <h2>Explore More Books</h2>
+        <p class="explore-note">Browse extra titles from all genres and add them to your cart.</p>
+      </div>
+    </div>
+
+    <div class="book-grid">
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80" alt="JavaScript Basics">
+        <div class="book-body">
+          <h3 class="book-title">JavaScript Basics</h3>
+          <p class="book-meta">Author: Olivia Hart • Genre: Programming • Narrator: Sam Lee</p>
+          <div class="tags">
+            <span class="tag">Technology</span>
+            <span class="tag">Tutorial</span>
+            <span class="tag">Coding</span>
+          </div>
+          <p class="book-description">A beginner-friendly guide to JavaScript with practical examples and clear explanations for modern web development.</p>
+          <div class="card-footer">
+            <span class="price">₹899</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80" alt="Web Design Guide">
+        <div class="book-body">
+          <h3 class="book-title">Web Design Guide</h3>
+          <p class="book-meta">Author: Emma Gray • Genre: Design • Illustrator: Nora Smith</p>
+          <div class="tags">
+            <span class="tag">Design</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Creative</span>
+          </div>
+          <p class="book-description">Build better websites with this practical manual covering layout, color, typography, and responsive interfaces.</p>
+          <div class="card-footer">
+            <span class="price">₹1,099</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="Mystery Novel">
+        <div class="book-body">
+          <h3 class="book-title">Midnight Whispers</h3>
+          <p class="book-meta">Author: Noah Reed • Genre: Mystery • Narrator: Mia Turner</p>
+          <div class="tags">
+            <span class="tag">Mystery</span>
+            <span class="tag">Thriller</span>
+            <span class="tag">Fiction</span>
+          </div>
+          <p class="book-description">A gripping mystery novel that follows an investigative journalist unraveling a decades-old conspiracy.</p>
+          <div class="card-footer">
+            <span class="price">₹699</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=700&q=80" alt="Self Growth">
+        <div class="book-body">
+          <h3 class="book-title">Everyday Growth</h3>
+          <p class="book-meta">Author: Ava Morgan • Genre: Self-help • Coach: Leo Park</p>
+          <div class="tags">
+            <span class="tag">Self-help</span>
+            <span class="tag">Motivation</span>
+            <span class="tag">Wellness</span>
+          </div>
+          <p class="book-description">A practical guide to building habits, improving productivity, and staying motivated through everyday challenges.</p>
+          <div class="card-footer">
+            <span class="price">₹899</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1496104679561-38d6f8aca65c?auto=format&fit=crop&w=700&q=80" alt="Fairy Tale Adventures">
+        <div class="book-body">
+          <h3 class="book-title">Fairy Tale Adventures</h3>
+          <p class="book-meta">Author: Lila White • Genre: Story • Illustrator: Joy Reed</p>
+          <div class="tags">
+            <span class="tag">Children</span>
+            <span class="tag">Fantasy</span>
+            <span class="tag">Storytelling</span>
+          </div>
+          <p class="book-description">A charming collection of fairy tales filled with magic, heroes, and unforgettable journeys for young readers.</p>
+          <div class="card-footer">
+            <span class="price">₹599</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=700&q=80" alt="Space Stories">
+        <div class="book-body">
+          <h3 class="book-title">Galactic Storybook</h3>
+          <p class="book-meta">Author: Ezra Cole • Genre: Sci-fi Story • Narrator: Nina Cole</p>
+          <div class="tags">
+            <span class="tag">Science Fiction</span>
+            <span class="tag">Space</span>
+            <span class="tag">Adventure</span>
+          </div>
+          <p class="book-description">Explore vivid sci-fi stories and imaginative worlds where young heroes travel through space and discover new galaxies.</p>
+          <div class="card-footer">
+            <span class="price">₹899</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=80" alt="Classic Story Book">
+        <div class="book-body">
+          <h3 class="book-title">Classic Tales</h3>
+          <p class="book-meta">Author: Harper Vale • Genre: Classic Story • Narrator: Leo Grant</p>
+          <div class="tags">
+            <span class="tag">Classic</span>
+            <span class="tag">Story</span>
+            <span class="tag">Literature</span>
+          </div>
+          <p class="book-description">A beautifully curated collection of classic stories that capture timeless lessons and memorable characters.</p>
+          <div class="card-footer">
+            <span class="price">₹749</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1496104679561-38d6f8aca65c?auto=format&fit=crop&w=700&q=80" alt="Story Collection">
+        <div class="book-body">
+          <h3 class="book-title">The Storyteller’s Diary</h3>
+          <p class="book-meta">Author: Rhea Kapoor • Genre: Story • Narrator: Priya Singh</p>
+          <div class="tags">
+            <span class="tag">Story</span>
+            <span class="tag">Short Reads</span>
+            <span class="tag">Inspiration</span>
+          </div>
+          <p class="book-description">A heartfelt collection of short stories celebrating friendships, dreams, and the magic found in everyday moments.</p>
+          <div class="card-footer">
+            <span class="price">₹699</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="Historical Story">
+        <div class="book-body">
+          <h3 class="book-title">The Old Street Tales</h3>
+          <p class="book-meta">Author: Arjun Mehta • Genre: Story • Cast: Priya Nair</p>
+          <div class="tags">
+            <span class="tag">Historical</span>
+            <span class="tag">Story</span>
+            <span class="tag">Drama</span>
+          </div>
+          <p class="book-description">A vivid storytelling journey through the streets of an old city, with characters and stories that linger long after the last page.</p>
+          <div class="card-footer">
+            <span class="price">₹749</span>
+            <button class="add-button">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
+<script src="cart.js"></script>

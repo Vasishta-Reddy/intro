@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | E-Book</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #24314d);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .register-container {
+      width: 360px;
+      background: white;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #dbeafe;
+      background: white;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-title {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+      color: #0f172a;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 1.6rem;
+      color: #0f172a;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    input::placeholder {
+      color: #64748b;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 0;
+      margin-top: 10px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #5b4bff, #3f2fe0);
+      color: whte;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .footer-link a {
+      color: #5b4bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="logo-row">
+      <div class="logo-icon">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=200&q=80" alt="E-Book logo">
+      </div>
+      <div>
+        <h1 class="logo-title">E-Book</h1>
+      </div>
+    </div>
+
+    <h2>Create your account</h2>
+    <p>Register now to access the e-book library and enjoy instant reading on all devices.</p>
+
+    <form>
+      <div class="field">
+        <label for="fullname">Full name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name">
+      </div>
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Choose a username">
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a password">
+      </div>
+
+      <div class="field">
+        <label for="fav-book">Favorite book</label>
+        <input type="text" id="fav-book" name="fav-book" placeholder="Name your favorite book">
+      </div>
+
+      <div class="field">
+        <label for="fav-genres">Favorite genres</label>
+        <input type="text" id="fav-genres" name="fav-genres" placeholder="e.g. fantasy, mystery, self-help">
+      </div>
+
+      <div class="field">
+        <label for="hobbies">Hobbies</label>
+        <input type="text" id="hobbies" name="hobbies" placeholder="e.g. reading, travel, writing">
+      </div>
+
+      <div class="field">
+        <label for="books-per-month">Books read per month</label>
+        <input type="number" id="books-per-month" name="books-per-month" placeholder="Enter a number" min="0">
+      </div>
+
+      <button type="submit" class="btn">Register now</button>
+    </form>
+
+    <div class="footer-link">
+      Already have an account? <a href="login.html">Login here</a>
+    </div>
+  </div>
+</body>
+</html>
