@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vasishta | Portfolio</title>
+
+    <style>
+        /* =========================
+           GLOBAL STYLES
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 50px;
+            color: #38bdf8;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        header {
+            background: #020617;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        #home {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    rgba(15, 23, 42, 0.85),
+                    rgba(15, 23, 42, 0.95)
+                ),
+                radial-gradient(
+                    circle at top right,
+                    #075985,
+                    transparent 40%
+                );
+        }
+
+        .hero {
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .primary-btn {
+            background: #38bdf8;
+            color: #020617;
+        }
+
+        .primary-btn:hover {
+            background: #0ea5e9;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .secondary-btn:hover {
+            background: #38bdf8;
+            color: #020617;
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           ABOUT SECTION
+        ========================== */
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+
+        /* =========================
+           PROJECTS SECTION
+        ========================== */
+
+        #projects {
+            background: #020617;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 25px;
+
+            transition: 0.3s ease;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow:
+                0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .project-icon {
+            width: 55px;
+            height: 55px;
+
+            background: #0c4a6e;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 1.6rem;
+
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #f8fafc;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .project-buttons {
+            margin-top: auto;
+        }
+
+        .project-buttons a {
+            display: inline-block;
+
+            padding: 9px 15px;
+
+            border-radius: 6px;
+
+            margin-right: 6px;
+            margin-top: 5px;
+
+            font-size: 0.9rem;
+
+            transition: 0.3s;
+        }
+
+        .github-btn {
+            background: #334155;
+            color: white;
+        }
+
+        .github-btn:hover {
+            background: #475569;
+        }
+
+        .demo-btn {
+            background: #38bdf8;
+            color: #020617;
+        }
+
+        .demo-btn:hover {
+            background: #0ea5e9;
+        }
+
+
+        /* =========================
+           EDUCATION SECTION
+        ========================== */
+
+        .education-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .education-card {
+            background: #1e293b;
+
+            border-left: 4px solid #38bdf8;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateX(5px);
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .education-card h3 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        .education-card h4 {
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .education-card .date {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .education-card p {
+            color: #cbd5e1;
+        }
+
+
+        /* =========================
+           RESUME SECTION
+        ========================== */
+
+        #resume {
+            background: #020617;
+            text-align: center;
+        }
+
+        .resume-box {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .resume-box p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .download-btn {
+            background: #38bdf8;
+            color: #020617;
+
+            padding: 14px 30px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            display: inline-block;
+
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #0ea5e9;
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           CONTACT SECTION
+        ========================== */
+
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-content p {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .contact-links {
+            margin-top: 25px;
+        }
+
+        .contact-links a {
+            color: #38bdf8;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: #7dd3fc;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #020617;
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: #94a3b8;
+
+            border-top: 1px solid #1e293b;
+        }
+
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .nav-links {
+                gap: 12px;
+                font-size: 0.85rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header>
+
+        <div class="container">
+
+            <nav>
+
+                <div class="logo">
+                    Vasishta
+                </div>
+
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+
+                    <li>
+                        <a href="#projects">Projects</a>
+                    </li>
+
+                    <li>
+                        <a href="#education">Education</a>
+                    </li>
+
+                    <li>
+                        <a href="#resume">Resume</a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section id="home">
+
+        <div class="container">
+
+            <div class="hero">
+
+                <h1>
+                    Hi, I'm <span>Vasishta</span>
+                </h1>
+
+                <p>
+                    A passionate developer interested in building modern,
+                    responsive and user-friendly web applications.
+                </p>
+
+                <a
+                    href="#projects"
+                    class="btn primary-btn">
+
+                    View My Projects
+
+                </a>
+
+                <a
+                    href="#contact"
+                    class="btn secondary-btn">
+
+                    Contact Me
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT SECTION
+    ========================== -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                About Me
+            </h2>
+
+            <div class="about-content">
+
+                <p>
+                    Hello! I'm Vasishta, a passionate developer who enjoys
+                    creating websites and applications. I love learning
+                    new technologies and solving real-world problems
+                    through code.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECTS SECTION
+    ========================== -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                My Projects
+            </h2>
+
+            <div class="projects-grid">
+
+
+                <!-- PROJECT 1 -->
+
+                <div class="project-card">
+
+                    <div>
+
+                        <div class="project-icon">
+                            💻
+                        </div>
+
+                        <h3>
+                            Personal Portfolio
+                        </h3>
+
+                        <p>
+                            A responsive personal portfolio website built
+                            using HTML and CSS to showcase my skills,
+                            projects and education.
+                        </p>
+
+                    </div>
+
+                    <div class="project-buttons">
+
+                        <a
+                            href="https://github.com/yourusername/portfolio"
+                            target="_blank"
+                            class="github-btn">
+
+                            GitHub
+
+                        </a>
+
+                        <a
+                            href="https://yourportfolio.com"
+                            target="_blank"
+                            class="demo-btn">
+
+                            Live Demo
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT 2 -->
+
+                <div class="project-card">
+
+                    <div>
+
+                        <div class="project-icon">
+                            🌐
+                        </div>
+
+                        <h3>
+                            E-Commerce Website
+                        </h3>
+
+                        <p>
+                            An online shopping website with product cards,
+                            navigation, responsive design and a clean
+                            user interface.
+                        </p>
+
+                    </div>
+
+                    <div class="project-buttons">
+
+                        <a
+                            href="https://github.com/yourusername/ecommerce"
+                            target="_blank"
+                            class="github-btn">
+
+                            GitHub
+
+                        </a>
+
+                        <a
+                            href="https://your-ecommerce-demo.com"
+                            target="_blank"
+                            class="demo-btn">
+
+                            Live Demo
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT 3 -->
+
+                <div class="project-card">
+
+                    <div>
+
+                        <div class="project-icon">
+                            📊
+                        </div>
+
+                        <h3>
+                            Student Management System
+                        </h3>
+
+                        <p>
+                            A student management project designed to manage
+                            student information, records and academic data.
+                        </p>
+
+                    </div>
+
+                    <div class="project-buttons">
+
+                        <a
+                            href="https://github.com/yourusername/student-management"
+                            target="_blank"
+                            class="github-btn">
+
+                            GitHub
+
+                        </a>
+
+                        <a
+                            href="https://your-student-demo.com"
+                            target="_blank"
+                            class="demo-btn">
+
+                            Live Demo
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT 4 -->
+
+                <div class="project-card">
+
+                    <div>
+
+                        <div class="project-icon">
+                            🤖
+                        </div>
+
+                        <h3>
+                            AI Chat Application
+                        </h3>
+
+                        <p>
+                            A simple chat application interface designed
+                            for interacting with an AI assistant.
+                        </p>
+
+                    </div>
+
+                    <div class="project-buttons">
+
+                        <a
+                            href="https://github.com/yourusername/ai-chat"
+                            target="_blank"
+                            class="github-btn">
+
+                            GitHub
+
+                        </a>
+
+                        <a
+                            href="https://your-ai-demo.com"
+                            target="_blank"
+                            class="demo-btn">
+
+                            Live Demo
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EDUCATION SECTION
+    ========================== -->
+
+    <section id="education">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Education
+            </h2>
+
+            <div class="education-container">
+
+
+                <!-- EDUCATION 1 -->
+
+                <div class="education-card">
+
+                    <h3>
+                        Bachelor of Technology
+                    </h3>
+
+                    <h4>
+                        Your College / University
+                    </h4>
+
+                    <div class="date">
+                        2022 - 2026
+                    </div>
+
+                    <p>
+                        Computer Science and Engineering
+                    </p>
+
+                </div>
+
+
+                <!-- EDUCATION 2 -->
+
+                <div class="education-card">
+
+                    <h3>
+                        Intermediate / 12th Grade
+                    </h3>
+
+                    <h4>
+                        Your Junior College
+                    </h4>
+
+                    <div class="date">
+                        2020 - 2022
+                    </div>
+
+                    <p>
+                        Science / Mathematics
+                    </p>
+
+                </div>
+
+
+                <!-- EDUCATION 3 -->
+
+                <div class="education-card">
+
+                    <h3>
+                        Secondary School / 10th Grade
+                    </h3>
+
+                    <h4>
+                        Your School Name
+                    </h4>
+
+                    <div class="date">
+                        2020
+                    </div>
+
+                    <p>
+                        Completed secondary education.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         RESUME SECTION
+    ========================== -->
+
+    <section id="resume">
+
+        <div class="container">
+
+            <div class="resume-box">
+
+                <h2 class="section-title">
+                    My Resume
+                </h2>
+
+                <p>
+                    Download my resume to learn more about my skills,
+                    education, projects and experience.
+                </p>
+
+                <a
+                    href="resume.pdf"
+                    download
+                    class="download-btn">
+
+                    ⬇ Download Resume
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT SECTION
+    ========================== -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Contact Me
+            </h2>
+
+            <div class="contact-content">
+
+                <p>
+                    Interested in working together?
+                </p>
+
+                <p>
+                    Feel free to reach out!
+                </p>
+
+                <div class="contact-links">
+
+                    <a
+                        href="mailto:yourmail@gmail.com">
+
+                        Email
+
+                    </a>
+
+                    <a
+                        href="https://github.com/yourusername"
+                        target="_blank">
+
+                        GitHub
+
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/yourusername"
+                        target="_blank">
+
+                        LinkedIn
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Vasishta. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
